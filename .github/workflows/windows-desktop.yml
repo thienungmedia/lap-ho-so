@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   windows:
-    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v2.2.0'
+    if: github.event_name == 'workflow_dispatch' || github.event.release.tag_name == 'v2.2.1'
     runs-on: windows-2022
     timeout-minutes: 20
     steps:
@@ -25,9 +25,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v2.2.0 --repo $env:GITHUB_REPOSITORY --pattern '*Ma-nguon.zip'
+          gh release download v2.2.1 --repo $env:GITHUB_REPOSITORY --pattern '*Ma-nguon.zip'
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          Expand-Archive Lap-Ho-So-2.2.0-Ma-nguon.zip .
+          Expand-Archive Lap-Ho-So-2.2.1-Ma-nguon.zip .
           Set-Location Lap-Ho-So
           go test ./...
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -36,13 +36,13 @@ jobs:
         shell: pwsh
         run: |
           $dir = 'Lap-Ho-So/release'
-          Compress-Archive -Path "$dir/Lap-Ho-So-2.2.0-Windows-Setup.exe" -DestinationPath "$dir/Lap-Ho-So-2.2.0-Windows.zip"
-          $hash = (Get-FileHash "$dir/Lap-Ho-So-2.2.0-Windows.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  Lap-Ho-So-2.2.0-Windows.zip" | Set-Content -Encoding ascii "$dir/SHA256-Windows.txt"
+          Compress-Archive -Path "$dir/Lap-Ho-So-2.2.1-Windows-Setup.exe" -DestinationPath "$dir/Lap-Ho-So-2.2.1-Windows.zip"
+          $hash = (Get-FileHash "$dir/Lap-Ho-So-2.2.1-Windows.zip" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  Lap-Ho-So-2.2.1-Windows.zip" | Set-Content -Encoding ascii "$dir/SHA256-Windows.txt"
       - name: Attach Windows installer
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload v2.2.0 --repo $env:GITHUB_REPOSITORY Lap-Ho-So/release/Lap-Ho-So-2.2.0-Windows.zip Lap-Ho-So/release/SHA256-Windows.txt
+          gh release upload v2.2.1 --repo $env:GITHUB_REPOSITORY Lap-Ho-So/release/Lap-Ho-So-2.2.1-Windows.zip Lap-Ho-So/release/SHA256-Windows.txt
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
